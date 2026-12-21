@@ -34,10 +34,20 @@
         ];
       };
       package = workspace.packages.${system}.app;
+      net8 = self.lib.mkFlake {
+        src = self.lib.projectSource { root = ./tests; files = [ ./tests/net8/App ./tests/net8/App.Tests ]; };
+        project = "net8/App/App.csproj";
+        sdk = with pkgs.dotnetCorePackages; combinePackages [ sdk_10_0 sdk_8_0 ];
+      };
       rebuilt = package.overrideAttrs { DRVLANG_REBUILD_CHECK = "1"; };
     in {
       benchmark = import ./benchmarks { inherit pkgs self system; };
       xunit = workspace.checks.${system}.app;
+      combined-sdk = pkgs.runCommand "drvnet-check-combined-sdk" { __contentAddressed = true; } ''
+        test "$(${net8.packages.${system}.default}/bin/App)" = "hello from .NET 8"
+        test -e ${net8.checks.${system}.default}
+        touch "$out"
+      '';
       content-addressing = pkgs.runCommand "drvnet-check-content-addressing" { __contentAddressed = true; } ''
         test ${package} = ${rebuilt}
         touch "$out"
