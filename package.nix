@@ -119,6 +119,10 @@ let
   };
 
   feed = builtins.outputOf planner.outPath "out";
+
+  # MSBuild looks for targeting packs under the real path of the SDK it runs from. In a combinePackages SDK, that
+  # path holds the packs of only one member SDK.
+  targetingPackRoot = "${sdkSlim}/share/dotnet/packs";
 in if test then mkOverridableDrv {
   name = "drvnet-test";
   inherit system;
@@ -127,6 +131,7 @@ in if test then mkOverridableDrv {
   SRC = "${source}";
   FEED_DIR = feed;
   SDK = "${sdkSlim}";
+  NetCoreTargetingPackRoot = targetingPackRoot;
   TEST_ARGS_JSON = builtins.toJSON testArgs;
   __contentAddressed = true;
   outputHashMode = "recursive";
@@ -139,6 +144,7 @@ in if test then mkOverridableDrv {
   SRC = "${source}";
   FEED_DIR = feed;
   SDK = "${sdkSlim}";
+  NetCoreTargetingPackRoot = targetingPackRoot;
   DRVNET_BASH = "${pkgs.bashNonInteractive}";
   __contentAddressed = true;
   outputHashMode = "recursive";
