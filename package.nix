@@ -139,7 +139,7 @@ in if test then mkOverridableDrv {
   SRC = "${source}";
   FEED_DIR = feed;
   SDK = "${sdkSlim}";
-  BASH = "${pkgs.bashNonInteractive}";
+  DRVNET_BASH = "${pkgs.bashNonInteractive}";
   __contentAddressed = true;
   outputHashMode = "recursive";
   outputHashAlgo = "sha256";

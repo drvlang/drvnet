@@ -834,7 +834,7 @@ static class DrvNet
         var src = Environment.GetEnvironmentVariable("SRC")!;
         var feedDir = Environment.GetEnvironmentVariable("FEED_DIR")!;
         var sdk = Environment.GetEnvironmentVariable("SDK")!;
-        var bash = Environment.GetEnvironmentVariable("BASH")!;
+        var bash = Environment.GetEnvironmentVariable("DRVNET_BASH")!;
         var tmpdir = Environment.GetEnvironmentVariable("TMPDIR") ?? "/tmp";
 
         var work = Path.Combine(tmpdir, "work");
